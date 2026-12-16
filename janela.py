@@ -165,6 +165,7 @@ ACCENT_DARK = '#0c4c42'
 ACCENT_LIGHT = '#e0f1ec'
 DANGER = '#9c303c'
 ERROR_SURFACE = '#fbf0ef'
+CONTACT_EMAIL = 'macsym79@proton.me'
 
 
 class Window:
@@ -178,6 +179,7 @@ class Window:
         self.animation = None
         self.escape = None
         self.report = None
+        self.contact_dialog = None
         self.finished = False
         self.fatal = False
         self.closing = False
@@ -310,8 +312,7 @@ class Window:
 
         contact_bar = tk.Frame(self.root, background=CANVAS)
         contact_bar.pack(side='bottom', fill='x', before=body, padx=24, pady=(0, 10))
-        self.contact_button = self._button(contact_bar, 'MacSym BOTS',
-                                           lambda: webbrowser.open('mailto:macsym79@proton.me'))
+        self.contact_button = self._button(contact_bar, 'MacSym BOTS', self._show_contact)
         self.contact_button.configure(style='Contact.TButton', cursor='hand2')
         self.contact_button.pack(side='right')
 
@@ -756,6 +757,54 @@ class Window:
         feed.delete('1.0', 'end')
         feed.insert('end', message, ('empty',))
         feed.configure(state='disabled')
+
+    def _show_contact(self):
+        if self.contact_dialog is not None and self.contact_dialog.winfo_exists():
+            self.contact_dialog.deiconify()
+            self.contact_dialog.lift()
+            return
+
+        dialog = self.contact_dialog = tk.Toplevel(self.root, background=SURFACE)
+        dialog.title('Contato do SYMBOT')
+        dialog.transient(self.root)
+        dialog.resizable(False, False)
+        dialog.bind('<Escape>', lambda _event: dialog.destroy())
+
+        panel = tk.Frame(dialog, background=SURFACE, padx=20, pady=18)
+        panel.pack(fill='both', expand=True)
+        self._label(panel, 'MacSym BOTS', face=self.panel_font, color=INK).pack(fill='x')
+        address = ttk.Entry(panel, font=self.body_font, width=33)
+        address.insert(0, CONTACT_EMAIL)
+        address.state(['readonly'])
+        address.pack(fill='x', pady=(10, 8))
+        status = self._label(panel, '', face=self.small_font)
+        status.configure(wraplength=310)
+        status.pack(fill='x', pady=(0, 12))
+
+        def copy_address():
+            self.root.clipboard_clear()
+            self.root.clipboard_append(CONTACT_EMAIL)
+            status.configure(text='Endereço copiado.', foreground=ACCENT_DARK)
+
+        def open_mail():
+            uri = f'mailto:{CONTACT_EMAIL}'
+            try:
+                if hasattr(os, 'startfile'):
+                    os.startfile(uri)
+                elif not webbrowser.open(uri):
+                    raise webbrowser.Error('Aplicativo de e-mail indisponível')
+            except (OSError, webbrowser.Error):
+                status.configure(text='Falha ao abrir o aplicativo de e-mail.', foreground=DANGER)
+            else:
+                status.configure(text='Abertura solicitada ao aplicativo de e-mail.', foreground=MUTED)
+
+        actions = tk.Frame(panel, background=SURFACE)
+        actions.pack(fill='x')
+        copy_button = self._button(actions, 'Copiar endereço', copy_address)
+        copy_button.pack(side='left')
+        self._button(actions, 'Abrir e-mail', open_mail, primary=True).pack(side='right', padx=(10, 0))
+        copy_button.focus_set()
+        dialog.after_idle(open_mail)
 
     def _open_report(self):
         if self.report:

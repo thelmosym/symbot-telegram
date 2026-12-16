@@ -72,9 +72,31 @@ class WindowTests(unittest.TestCase):
     def test_contact_link_opens_the_configured_email(self):
         self.window._screen('Trabalhos')
         self.assertEqual(self.window.contact_button.cget('text'), 'MacSym BOTS')
-        with patch.object(janela.webbrowser, 'open') as open_mail:
+        with patch.object(janela.os, 'startfile', create=True) as open_mail:
+            self.window.contact_button.invoke()
+            self.root.update_idletasks()
+            dialog = self.window.contact_dialog
             self.window.contact_button.invoke()
         open_mail.assert_called_once_with('mailto:macsym79@proton.me')
+        self.assertTrue(dialog.winfo_exists())
+        self.assertIs(self.window.contact_dialog, dialog)
+
+    def test_contact_link_keeps_address_and_copy_action_when_mail_fails(self):
+        with patch.object(janela.os, 'startfile', side_effect=OSError('mailto'), create=True):
+            self.window.contact_button.invoke()
+            self.root.update_idletasks()
+        panel, = self.window.contact_dialog.winfo_children()
+        address = next(w for w in panel.winfo_children() if isinstance(w, ttk.Entry))
+        self.assertEqual(address.get(), 'macsym79@proton.me')
+        labels = [w for w in panel.winfo_children() if isinstance(w, tk.Label)]
+        self.assertTrue(any('Falha ao abrir' in w.cget('text') for w in labels))
+        actions = next(w for w in panel.winfo_children() if isinstance(w, tk.Frame))
+        copy = next(w for w in actions.winfo_children() if w.cget('text') == 'Copiar endereço')
+        with patch.object(self.root, 'clipboard_clear') as clear, patch.object(self.root, 'clipboard_append') as append:
+            copy.invoke()
+        clear.assert_called_once_with()
+        append.assert_called_once_with('macsym79@proton.me')
+        self.assertTrue(any(w.cget('text') == 'Endereço copiado.' for w in labels))
 
     def test_public_job_requires_exact_confirmation(self):
         question = janela.Question('confirm', 'Confirmar trabalho', {
