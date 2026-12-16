@@ -1,0 +1,29 @@
+# Sessões, credenciais e progresso local
+/dados/
+*.session
+*.session-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+config.json
+contas.json
+ultimo_trabalho.json
+.env
+.env.*
+relatorio_*.csv
+*.log
+
+# Ambientes e arquivos gerados
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/build/
+/dist/
+*.exe
+
+/TUTORIAL_JETFLIX_TELEGRAM_V5.pdf
