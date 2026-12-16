@@ -26,9 +26,9 @@
 
 ## Interface
 
-![Janela do SYMBOT com progresso de um encaminhamento, atividade e erros recentes](docs/imagens/symbot-em-uso.png)
+![Nova janela do SYMBOT com progresso de encaminhamento, painéis de atividade e erros e contato MacSym BOTS no rodapé](docs/imagens/symbot-em-uso.png)
 
-*Captura da janela com dados simulados.*
+*Encaminhamento simulado na nova interface do SYMBOT.*
 
 ## Recursos
 

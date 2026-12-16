@@ -1,6 +1,0 @@
-SYMBOT
-======
-
-Abra INICIAR.bat para instalar as dependências e iniciar.
-Leia SYMBOT.md para configurar a conta, escolher grupos e retomar trabalhos.
-Mantenha a pasta dados privada. Ela contém a sessão e o progresso local.

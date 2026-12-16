@@ -69,6 +69,13 @@ class WindowTests(unittest.TestCase):
         self.bridge = janela.WindowBridge()
         self.window = janela.Window(self.root, self.bridge)
 
+    def test_contact_link_opens_the_configured_email(self):
+        self.window._screen('Trabalhos')
+        self.assertEqual(self.window.contact_button.cget('text'), 'MacSym BOTS')
+        with patch.object(janela.webbrowser, 'open') as open_mail:
+            self.window.contact_button.invoke()
+        open_mail.assert_called_once_with('mailto:macsym79@proton.me')
+
     def test_public_job_requires_exact_confirmation(self):
         question = janela.Question('confirm', 'Confirmar trabalho', {
             'verification': 'PUBLICO',

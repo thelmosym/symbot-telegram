@@ -657,7 +657,7 @@ def menu(jobs):
         if jobs:
             options.append(('2', 'Continuar trabalho'))
         options.append(('0', 'Sair'))
-        note = 'Crie um trabalho ou retome um já salvo nesta conta.' if jobs else 'Nenhum trabalho salvo nesta conta.'
+        note = '' if jobs else 'Nenhum trabalho salvo nesta conta.'
         return interface.request('buttons', 'Trabalhos', options=options, default=default,
                                  back='0', note=note, account_switch='3')
     print('\n1 | Novo trabalho')

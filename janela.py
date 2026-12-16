@@ -148,20 +148,23 @@ class WindowBridge:
             self.publish('finished', None)
 
 
-INK = '#14263a'
-MUTED = '#465c74'
-NAVY = '#13243a'
-CANVAS = '#e9eff5'
+INK = '#162d2b'
+MUTED = '#435d58'
+HEADER = '#102d2a'
+HEADER_TEXT = '#c6dcd7'
+HEADER_BUTTON = '#23443f'
+HEADER_HOVER = '#345b55'
+MINT = '#a9e8db'
+CANVAS = '#edf3f1'
 SURFACE = '#ffffff'
-RAIL = '#f4f7fb'
-LINE = '#c9d6e3'
-BLUE = '#154ab5'
-BLUE_DARK = '#123f97'
-BLUE_LIGHT = '#e6efff'
-GREEN = '#a7eacf'
-DANGER = '#9e2637'
-ERROR_SURFACE = '#fff5f4'
-ERROR_LINE = '#e9c9ce'
+TINT = '#f3f7f6'
+LINE = '#d3e1dd'
+CONTROL_LINE = '#778e89'
+ACCENT = '#116457'
+ACCENT_DARK = '#0c4c42'
+ACCENT_LIGHT = '#e0f1ec'
+DANGER = '#9c303c'
+ERROR_SURFACE = '#fbf0ef'
 
 
 class Window:
@@ -192,111 +195,153 @@ class Window:
     def _build_styles(self):
         families = set(font.families(self.root))
         display = 'Bahnschrift' if 'Bahnschrift' in families else 'Segoe UI'
-        self.heading_font = (display, 24, 'bold')
-        self.brand_font = (display, 21, 'bold')
+        self.heading_font = (display, 26, 'bold')
+        self.brand_font = (display, 20, 'bold')
+        self.panel_font = (display, 13, 'bold')
         self.body_font = ('Segoe UI', 11)
         self.small_font = ('Segoe UI', 10)
         self.label_font = ('Segoe UI', 11, 'bold')
-        self.number_font = ('Consolas', 23, 'bold')
+        self.number_font = ('Consolas', 24, 'bold')
 
         style = ttk.Style(self.root)
         style.theme_use('clam')
-        style.configure('TButton', font=self.label_font, padding=(13, 8), foreground=INK,
-                        background=SURFACE, bordercolor=LINE, lightcolor=SURFACE,
-                        darkcolor=SURFACE, focusthickness=1, focuscolor=BLUE)
-        style.map('TButton', background=[('pressed', CANVAS), ('active', BLUE_LIGHT)],
-                  bordercolor=[('focus', BLUE), ('active', BLUE)],
-                  foreground=[('disabled', '#586c81')])
-        style.configure('Primary.TButton', background=BLUE, foreground=SURFACE, bordercolor=BLUE,
-                        lightcolor=BLUE, darkcolor=BLUE, focuscolor=SURFACE)
-        style.map('Primary.TButton', background=[('disabled', CANVAS), ('pressed', BLUE_DARK),
-                                                 ('active', BLUE_DARK)],
-                  foreground=[('disabled', '#586c81')], bordercolor=[('disabled', LINE), ('focus', NAVY)])
-        style.configure('Header.TButton', font=self.small_font, padding=(10, 5), foreground=SURFACE,
-                        background='#233b54', bordercolor='#657d97', lightcolor='#233b54',
-                        darkcolor='#233b54', focuscolor=SURFACE)
-        style.map('Header.TButton', background=[('disabled', NAVY), ('pressed', '#2f4a67'),
-                                               ('active', '#324e6c')],
-                  foreground=[('disabled', '#a5b5c6')], bordercolor=[('focus', SURFACE)])
-        style.configure('TEntry', padding=(8, 7), fieldbackground=SURFACE, foreground=INK,
-                        bordercolor=LINE, insertcolor=INK)
-        style.map('TEntry', bordercolor=[('focus', BLUE)], lightcolor=[('focus', BLUE)],
-                  darkcolor=[('focus', BLUE)])
+        style.configure('TButton', font=self.label_font, padding=(14, 8), foreground=INK,
+                        background=SURFACE, bordercolor=CONTROL_LINE, lightcolor=SURFACE,
+                        darkcolor=SURFACE, focusthickness=2, focuscolor=ACCENT)
+        style.map('TButton', background=[('disabled', TINT), ('pressed', CANVAS), ('active', ACCENT_LIGHT)],
+                  bordercolor=[('disabled', LINE), ('focus', ACCENT), ('active', ACCENT)],
+                  foreground=[('disabled', MUTED)])
+        style.configure('Primary.TButton', background=ACCENT, foreground=SURFACE, bordercolor=ACCENT,
+                        lightcolor=ACCENT, darkcolor=ACCENT, focuscolor=SURFACE)
+        style.map('Primary.TButton', background=[('disabled', TINT), ('pressed', HEADER), ('active', ACCENT_DARK)],
+                  foreground=[('disabled', MUTED)], bordercolor=[('disabled', LINE), ('focus', ACCENT_DARK)])
+        for name in ('Work.TButton', 'Work.Primary.TButton'):
+            style.configure(name, anchor='w', padding=(16, 11))
+        style.configure('Header.TButton', font=self.small_font, padding=(12, 7), foreground=SURFACE,
+                        background=HEADER_BUTTON, bordercolor=CONTROL_LINE, lightcolor=HEADER_BUTTON,
+                        darkcolor=HEADER_BUTTON, focuscolor=MINT)
+        style.map('Header.TButton', background=[('disabled', HEADER), ('pressed', HEADER), ('active', HEADER_HOVER)],
+                  foreground=[('disabled', HEADER_TEXT)], bordercolor=[('disabled', HEADER_HOVER), ('focus', MINT)])
+        style.configure('Contact.TButton', font=('Segoe UI', 10, 'underline'), padding=(6, 3),
+                        foreground=ACCENT_DARK, background=CANVAS, bordercolor=CANVAS,
+                        lightcolor=CANVAS, darkcolor=CANVAS, focuscolor=ACCENT, relief='flat')
+        style.map('Contact.TButton', background=[('pressed', ACCENT_LIGHT), ('active', TINT)],
+                  foreground=[('active', ACCENT)], bordercolor=[('focus', ACCENT), ('active', CANVAS)])
+        style.configure('TEntry', padding=(10, 8), fieldbackground=SURFACE, foreground=INK,
+                        bordercolor=CONTROL_LINE, insertcolor=INK)
+        style.map('TEntry', bordercolor=[('focus', ACCENT)], lightcolor=[('focus', ACCENT)],
+                  darkcolor=[('focus', ACCENT)])
         style.configure('TCombobox', padding=(7, 6), foreground=INK, fieldbackground=SURFACE,
-                        bordercolor=LINE, arrowcolor=INK)
-        style.configure('Horizontal.TProgressbar', thickness=5, troughcolor=BLUE_LIGHT,
-                        bordercolor=BLUE_LIGHT, background=BLUE, lightcolor=BLUE, darkcolor=BLUE)
+                        bordercolor=CONTROL_LINE, arrowcolor=INK)
+        style.map('TCombobox', bordercolor=[('focus', ACCENT)], lightcolor=[('focus', ACCENT)],
+                  darkcolor=[('focus', ACCENT)])
+        style.configure('Horizontal.TProgressbar', thickness=6, troughcolor=ACCENT_LIGHT,
+                        bordercolor=ACCENT_LIGHT, background=ACCENT, lightcolor=ACCENT, darkcolor=ACCENT)
         for direction in ('Vertical', 'Horizontal'):
             orientation = direction.lower()
             name = f'{direction}.TScrollbar'
             style.layout(name, [(orientation + '.trough', {
                 'sticky': 'nswe', 'children': [(orientation + '.thumb', {'sticky': 'nswe', 'expand': '1'})],
             })])
-            style.configure(name, width=9, arrowsize=9, gripcount=0, troughcolor=RAIL,
-                            background='#aabed4', lightcolor='#aabed4', darkcolor='#aabed4', bordercolor=RAIL)
-            style.map(name, background=[('active', '#7d97b5')])
+            style.configure(name, width=9, arrowsize=9, gripcount=0, troughcolor=TINT,
+                            background=CONTROL_LINE, lightcolor=CONTROL_LINE, darkcolor=CONTROL_LINE, bordercolor=TINT)
+            style.map(name, background=[('active', MUTED)])
 
     def _build_shell(self):
-        header = tk.Frame(self.root, background=NAVY)
+        header = tk.Frame(self.root, background=HEADER, padx=24, pady=13)
         header.pack(fill='x')
-        tk.Label(header, text='SYMBOT', font=self.brand_font, background=NAVY, foreground=SURFACE).pack(
-            side='left', padx=(24, 13), pady=14)
-        tk.Frame(header, width=1, height=22, background='#536982').pack(side='left')
-        tk.Label(header, text='Telegram', font=self.body_font, background=NAVY, foreground='#c8d8e9').pack(
-            side='left', padx=13)
-        account_header = tk.Frame(header, background=NAVY)
-        account_header.pack(side='right', padx=24)
+        mark = tk.PhotoImage(master=self.root, width=36, height=36)
+        mark.put(MINT, to=(0, 0, 36, 36))
+        mark.put(HEADER, to=(9, 13, 27, 15))
+        mark.put(HEADER, to=(9, 21, 27, 23))
+        for step in range(-4, 5):
+            for x, y in ((27 - abs(step), 14 + step), (9 + abs(step), 22 + step)):
+                mark.put(HEADER, to=(x - 1, y - 1, x + 1, y + 1))
+        self.root.iconphoto(True, mark)
+        brand_mark = tk.Label(header, image=mark, background=HEADER, borderwidth=0)
+        brand_mark.image = mark
+        brand_mark.pack(side='left', padx=(0, 12))
+        tk.Label(header, text='SYMBOT', font=self.brand_font, background=HEADER, foreground=SURFACE).pack(side='left')
+        tk.Frame(header, width=1, height=22, background=HEADER_HOVER).pack(side='left', padx=14)
+        tk.Label(header, text='Telegram', font=self.small_font, background=HEADER, foreground=HEADER_TEXT).pack(side='left')
+
+        account_header = tk.Frame(header, background=HEADER)
+        account_header.pack(side='right', padx=(12, 0))
         self.connection = tk.Label(account_header, text='Aguardando conexão', font=self.small_font,
-                                   background=NAVY, foreground='#d0deed', anchor='e')
+                                   background=HEADER, foreground=HEADER_TEXT, anchor='e', justify='right', wraplength=340)
         self.connection.pack(side='left')
         self.account_button = self._button(account_header, 'Trocar conta', self._switch_account)
         self.account_button.configure(style='Header.TButton')
         self.account_button.state(['disabled'])
-        tk.Frame(self.root, background=BLUE, height=3).pack(fill='x')
 
         body = tk.Frame(self.root, background=CANVAS)
-        body.pack(fill='both', expand=True, padx=24, pady=22)
+        body.pack(fill='both', expand=True, padx=24, pady=(20, 10))
         body.columnconfigure(0, weight=1)
         body.rowconfigure(0, weight=1)
-        self.workspace = tk.Frame(body, background=SURFACE, highlightbackground=LINE, highlightthickness=1)
+        self.workspace = tk.Frame(body, background=SURFACE, highlightbackground=LINE,
+                                  highlightcolor=LINE, highlightthickness=1)
         self.workspace.grid(row=0, column=0, sticky='nsew')
-        rail = tk.Frame(body, width=280, background=RAIL, highlightbackground=LINE, highlightthickness=1)
+        self.workspace.columnconfigure(0, weight=1)
+        self.workspace.rowconfigure(1, weight=1)
+        rail = tk.Frame(body, width=320, background=CANVAS)
         rail.grid(row=0, column=1, sticky='ns', padx=(16, 0))
         rail.grid_propagate(False)
         rail.columnconfigure(0, weight=1)
-        rail.rowconfigure(0, weight=1)
-        rail.rowconfigure(1, weight=1)
-        body.bind('<Configure>', lambda event: rail.configure(width=222 if event.width < 830 else 280))
+        rail.rowconfigure(0, weight=5)
+        rail.rowconfigure(1, weight=6)
+        body.bind('<Configure>', lambda event: rail.configure(width=max(236, min(320, event.width * 31 // 100))))
 
-        errors = tk.Frame(rail, background=ERROR_SURFACE, highlightthickness=1, highlightbackground=ERROR_LINE,
-                          padx=10, pady=9)
-        errors.grid(row=0, column=0, sticky='nsew', padx=12, pady=(13, 7))
-        tk.Label(errors, text='Erros recentes', font=(self.heading_font[0], 14, 'bold'),
-                 background=ERROR_SURFACE, foreground=DANGER, padx=1).pack(anchor='w', pady=(0, 7))
-        self.error_feed = self._make_feed(errors, ERROR_SURFACE)
+        errors, self.error_feed = self._monitor(rail, 'Erros recentes', ERROR_SURFACE, DANGER)
+        errors.grid(row=0, column=0, sticky='nsew', pady=(0, 12))
         self.error_feed.tag_configure('error', foreground=INK, font=self.small_font)
         self._clear_errors()
 
-        activity = tk.Frame(rail, background=RAIL)
-        activity.grid(row=1, column=0, sticky='nsew', padx=13, pady=(5, 0))
-        tk.Label(activity, text='Atividade', font=(self.heading_font[0], 14, 'bold'), background=RAIL,
-                 foreground=INK, padx=1).pack(anchor='w', pady=(0, 7))
-        self.activity = self._make_feed(activity, RAIL)
+        activity, self.activity = self._monitor(rail, 'Atividade', TINT, INK)
+        activity.grid(row=1, column=0, sticky='nsew')
         self.activity.tag_configure('notice', foreground=INK, font=self.label_font)
+        self._empty_feed(self.activity, 'Nenhuma atividade registrada.')
 
-        self.report_button = self._button(rail, 'Abrir último relatório', self._open_report)
+        report_area = tk.Frame(activity, background=TINT)
+        report_area.pack(side='bottom', fill='x', before=self.activity.master)
+        tk.Frame(report_area, height=1, background=LINE).pack(fill='x')
+        self.report_button = self._button(report_area, 'Abrir último relatório', self._open_report)
         self.report_button.state(['disabled'])
-        self.report_button.grid(row=2, column=0, sticky='ew', padx=12, pady=13)
+        self.report_button.pack(fill='x', padx=14, pady=12)
 
-    def _make_feed(self, parent, background):
-        feed = tk.Text(parent, font=self.small_font, background=background, foreground=MUTED, height=3, width=1,
-                       relief='flat', borderwidth=0, highlightthickness=1, highlightbackground=background,
-                       highlightcolor=BLUE, padx=0, pady=0, wrap='word', state='disabled', cursor='arrow')
-        feed.tag_configure('time', foreground=MUTED, font=('Consolas', 9))
+        contact_bar = tk.Frame(self.root, background=CANVAS)
+        contact_bar.pack(side='bottom', fill='x', before=body, padx=24, pady=(0, 10))
+        self.contact_button = self._button(contact_bar, 'MacSym BOTS',
+                                           lambda: webbrowser.open('mailto:macsym79@proton.me'))
+        self.contact_button.configure(style='Contact.TButton', cursor='hand2')
+        self.contact_button.pack(side='right')
+
+    def _monitor(self, parent, title, header_color, title_color):
+        panel = tk.Frame(parent, background=SURFACE, highlightbackground=LINE, highlightthickness=1)
+        tk.Label(panel, text=title, font=self.panel_font, foreground=title_color, background=header_color,
+                 anchor='w', padx=14, pady=9).pack(fill='x')
+        feed_area = tk.Frame(panel, background=SURFACE)
+        feed_area.pack(fill='both', expand=True, padx=14, pady=10)
+        return panel, self._make_feed(feed_area)
+
+    def _make_feed(self, parent):
+        feed = tk.Text(parent, font=self.small_font, background=SURFACE, foreground=MUTED, height=3, width=1,
+                       relief='flat', borderwidth=0, highlightthickness=1, highlightbackground=SURFACE,
+                       highlightcolor=ACCENT, padx=1, pady=0, wrap='word', state='disabled', cursor='arrow',
+                       takefocus=True)
+        feed.tag_configure('time', foreground=MUTED, font=('Consolas', 9), spacing3=2)
+        feed.tag_configure('empty', foreground=MUTED)
         scroll = ttk.Scrollbar(parent, orient='vertical', command=feed.yview)
-        scroll.pack(side='right', fill='y', padx=(4, 0))
-        feed.configure(yscrollcommand=scroll.set)
         feed.pack(fill='both', expand=True)
+
+        def update_scroll(first, last):
+            scroll.set(first, last)
+            if float(first) > 0 or float(last) < 1:
+                if not scroll.winfo_manager():
+                    scroll.pack(side='right', fill='y', padx=(5, 0), before=feed)
+            elif scroll.winfo_manager():
+                scroll.pack_forget()
+
+        feed.configure(yscrollcommand=update_scroll)
         return feed
 
     def _button(self, parent, text, action, *, primary=False):
@@ -311,7 +356,7 @@ class Window:
         return button
 
     def _label(self, parent, text, *, face=None, color=MUTED, wrap=False):
-        label = tk.Label(parent, text=text, font=face or self.body_font, background=SURFACE,
+        label = tk.Label(parent, text=text, font=face or self.body_font, background=parent['background'],
                          foreground=color, anchor='w', justify='left', padx=0, pady=0)
         if wrap:
             label.configure(wraplength=max(250, self.workspace.winfo_width() - 55))
@@ -326,14 +371,17 @@ class Window:
         for child in self.workspace.winfo_children():
             child.destroy()
         heading = tk.Frame(self.workspace, background=SURFACE)
-        heading.pack(side='top', fill='x', padx=25, pady=(22, 15))
+        heading.grid(row=0, column=0, sticky='ew', padx=24, pady=(24, 20))
         self._label(heading, title, face=self.heading_font, color=INK, wrap=True).pack(fill='x')
         if note:
-            self._label(heading, note, wrap=True).pack(fill='x', pady=(6, 0))
-        self.footer = tk.Frame(self.workspace, background=SURFACE)
-        self.footer.pack(side='bottom', fill='x', padx=25, pady=(10, 20))
+            self._label(heading, note, wrap=True).pack(fill='x', pady=(7, 0))
         self.content = tk.Frame(self.workspace, background=SURFACE)
-        self.content.pack(fill='both', expand=True, padx=25)
+        self.content.grid(row=1, column=0, sticky='nsew', padx=24)
+        footer_area = tk.Frame(self.workspace, background=TINT)
+        footer_area.grid(row=2, column=0, sticky='ew', pady=(12, 0))
+        tk.Frame(footer_area, height=1, background=LINE).pack(fill='x')
+        self.footer = tk.Frame(footer_area, background=TINT)
+        self.footer.pack(fill='x', padx=24, pady=12)
 
     def _back(self, text, callback):
         self._button(self.footer, text, callback).pack(side='left')
@@ -366,7 +414,8 @@ class Window:
         self._screen(question.title, data.get('note', ''))
         if data.get('account_switch') is not None:
             self.account_button.state(['!disabled'])
-        if question.kind in ('list', 'multi'):
+            self._show_home(question)
+        elif question.kind in ('list', 'multi'):
             self._show_list(question)
         elif question.kind == 'text':
             self._show_entry(question)
@@ -374,6 +423,33 @@ class Window:
             self._show_confirmation(question)
         else:
             self._show_buttons(question)
+
+    def _show_home(self, question):
+        data = question.data
+        descriptions = {
+            '1': 'Escolha a conversa de origem e o destino no Telegram.',
+            '2': 'Retome o encaminhamento a partir do progresso salvo.',
+        }
+        actions = tk.Frame(self.content, background=TINT, highlightbackground=LINE,
+                           highlightcolor=LINE, highlightthickness=1)
+        actions.pack(fill='x')
+        actions.columnconfigure(1, weight=1)
+        for index, (value, label) in enumerate(data['options']):
+            callback = lambda value=value: self._answer(question, value)
+            if value == data.get('back'):
+                self._back(label, callback)
+                continue
+            row = index * 2
+            if index:
+                tk.Frame(actions, height=1, background=LINE).grid(row=row - 1, column=0, columnspan=2, sticky='ew')
+            button = self._button(actions, label, callback)
+            button.configure(style='Work.Primary.TButton' if value == '1' else 'Work.TButton')
+            button.grid(row=row, column=0, sticky='ew', padx=(14, 16), pady=12)
+            detail = tk.Frame(actions, background=TINT)
+            detail.grid(row=row, column=1, sticky='ew', padx=(0, 14), pady=8)
+            self._label(detail, descriptions.get(value, ''), wrap=True).pack(fill='x')
+            if value == data.get('default'):
+                button.focus_set()
 
     def _links(self, parent, links):
         if not links:
@@ -391,9 +467,9 @@ class Window:
         height = 7 if details else max(3, min(len(facts) + 1, 6))
         label_font = font.Font(self.root, font=self.label_font)
         offset = max(label_font.measure(key) for key, _ in facts) + 22
-        content = tk.Text(block, background=RAIL, foreground=INK, font=self.body_font, relief='flat',
+        content = tk.Text(block, background=TINT, foreground=INK, font=self.body_font, relief='flat',
                           padx=12, pady=9, height=height, wrap='word', tabs=(offset,),
-                          highlightthickness=1, highlightbackground=RAIL, highlightcolor=BLUE)
+                          highlightthickness=1, highlightbackground=TINT, highlightcolor=ACCENT)
         bar = ttk.Scrollbar(block, command=content.yview, orient='vertical')
         bar.pack(side='right', fill='y')
         content.configure(yscrollcommand=bar.set)
@@ -437,7 +513,7 @@ class Window:
         verification = data['verification']
         verify = tk.StringVar(self.root)
         if verification:
-            row = tk.Frame(self.footer, background=SURFACE)
+            row = tk.Frame(self.footer, background=TINT)
             row.pack(fill='x', pady=(0, 11))
             prompt = f'Digite {verification} para autorizar o envio ao destino público.'
             self._label(row, prompt, color=DANGER, face=self.small_font, wrap=True).pack(fill='x', pady=(0, 5))
@@ -514,10 +590,10 @@ class Window:
         frame.rowconfigure(0, weight=1)
         frame.columnconfigure(0, weight=1)
         results = tk.Listbox(frame, font=self.body_font, background=SURFACE, foreground=INK,
-                             selectbackground=BLUE_LIGHT, selectforeground=BLUE_DARK, exportselection=False,
+                             selectbackground=ACCENT_LIGHT, selectforeground=ACCENT_DARK, exportselection=False,
                              selectmode=tk.MULTIPLE if multi else tk.BROWSE, width=1, height=5,
                              relief='flat', borderwidth=0, highlightthickness=1,
-                             highlightbackground=SURFACE, highlightcolor=BLUE, activestyle='dotbox')
+                             highlightbackground=SURFACE, highlightcolor=ACCENT, activestyle='dotbox')
         results.grid(row=0, column=0, sticky='nsew')
         bar = ttk.Scrollbar(frame, orient='vertical', command=results.yview)
         bar.grid(row=0, column=1, sticky='ns')
@@ -615,17 +691,17 @@ class Window:
             self._label(self.content, 'Criando os vínculos dos tópicos selecionados.', wrap=True).pack(fill='x')
             return
 
-        numbers = tk.Frame(self.content, background=RAIL, padx=13, pady=14,
+        numbers = tk.Frame(self.content, background=TINT, padx=16, pady=14,
                            highlightbackground=LINE, highlightthickness=1)
         numbers.pack(fill='x')
         stat_values = []
         for column, label in enumerate(('Enviadas', 'Ignoradas', 'Último ID')):
             numbers.columnconfigure(column, weight=1)
-            slot = tk.Frame(numbers, background=RAIL)
-            slot.grid(row=0, column=column, sticky='w')
-            tk.Label(slot, text=label, font=self.small_font, foreground=MUTED, background=RAIL).pack(anchor='w')
-            stat = tk.Label(slot, font=self.number_font, foreground=INK, background=RAIL)
-            stat.pack(anchor='w')
+            slot = tk.Frame(numbers, background=TINT)
+            slot.grid(row=0, column=column, sticky='nsew')
+            self._label(slot, label, face=self.small_font).pack(anchor='w')
+            stat = self._label(slot, '', face=self.number_font, color=INK)
+            stat.pack(anchor='w', pady=(4, 0))
             stat_values.append(stat)
         topic = self._label(self.content, '', wrap=True)
         topic.pack(fill='x', pady=(12, 0))
@@ -673,10 +749,13 @@ class Window:
         self._write_feed(self.error_feed, text, ('error',), newest_first=True)
 
     def _clear_errors(self):
-        self.error_feed.configure(state='normal')
-        self.error_feed.delete('1.0', 'end')
-        self.error_feed.insert('end', 'Nenhum erro registrado.', ('empty',))
-        self.error_feed.configure(state='disabled')
+        self._empty_feed(self.error_feed, 'Nenhum erro registrado.')
+
+    def _empty_feed(self, feed, message):
+        feed.configure(state='normal')
+        feed.delete('1.0', 'end')
+        feed.insert('end', message, ('empty',))
+        feed.configure(state='disabled')
 
     def _open_report(self):
         if self.report:
@@ -691,7 +770,7 @@ class Window:
         elif not self.closing:
             self.closing = True
             self.bridge.stop()
-            self.connection.configure(text='Encerrando', foreground='#d0deed')
+            self.connection.configure(text='Encerrando', foreground=HEADER_TEXT)
             self._screen('Encerrando o SYMBOT', 'Finalizando a sessão e o estado local.')
 
     def _drain_events(self):
@@ -709,24 +788,21 @@ class Window:
                 continue
             elif kind == 'fatal':
                 self.fatal = True
-                self.connection.configure(text='Desconectado', foreground='#d0deed')
+                self.connection.configure(text='Desconectado', foreground=HEADER_TEXT)
                 self.account_button.pack_forget()
                 self._add_error(data)
                 self._screen('Operação interrompida', data)
                 self._back('Fechar', self.close)
             elif kind == 'connected':
-                label = data[:33] + '…' if data and len(data) > 34 else data
-                self.connection.configure(text=f'Conectado · {label}' if label else 'Conectado', foreground=GREEN)
+                self.connection.configure(text=f'Conectado · {data}' if data else 'Conectado', foreground=MINT)
                 self.account_button.pack(side='right', before=self.connection, padx=(12, 0))
             elif kind == 'switching_account':
-                self.connection.configure(text='Trocando de conta', foreground='#d0deed')
+                self.connection.configure(text='Trocando de conta', foreground=HEADER_TEXT)
                 self.account_button.pack_forget()
                 self.report = None
                 self.report_button.state(['disabled'])
                 self._clear_errors()
-                self.activity.configure(state='normal')
-                self.activity.delete('1.0', 'end')
-                self.activity.configure(state='disabled')
+                self._empty_feed(self.activity, 'Nenhuma atividade registrada.')
             elif kind == 'question':
                 self._show_question(data)
             elif kind == 'qr':
