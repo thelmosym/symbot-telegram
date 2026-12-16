@@ -10,6 +10,20 @@ O SYMBOT é um aplicativo para Windows que usa sua conta do Telegram para reprod
 - Pausa e retomada dos trabalhos com progresso salvo em SQLite.
 - Quadro de erros recentes com os IDs das mensagens de origem quando disponíveis e relatório CSV com o resultado do trabalho.
 
+## Tecnologias
+
+| Tecnologia | Uso no SYMBOT |
+| --- | --- |
+| Python 3 | Linguagem do aplicativo. A versão publicada do executável inclui Python 3.11.9. |
+| Tkinter e Tcl/Tk | Interface gráfica do Windows, incluindo a seleção de tópicos, o progresso e o painel de erros. |
+| `asyncio` e `threading` | Executam as operações do Telegram em segundo plano enquanto a janela continua disponível. |
+| Telethon 1.45.0 | Autenticação e comunicação com a API do Telegram para consultar conversas, criar tópicos e encaminhar mensagens. |
+| qrcode 8.0 | Gera o QR code usado no login. |
+| SQLite | Guarda os trabalhos, os vínculos entre tópicos e o progresso de cada conta para permitir a retomada. |
+| `csv` | Exporta os resultados dos encaminhamentos e os links das mensagens confirmadas. |
+| PyInstaller 6.22.3 | Empacota a interface e suas dependências no `SYMBOT.exe` para Windows de 64 bits. |
+| `unittest` e `unittest.mock` | Permitem testar o fluxo com clientes Telegram simulados e arquivos temporários. |
+
 ## Executar no Windows
 
 Baixe `SYMBOT.exe` e abra o arquivo com dois cliques em um Windows de 64 bits. Se você já usa o SYMBOT, coloque o executável na pasta ao lado de `dados` para carregar as contas e os trabalhos existentes. [Baixar em Releases](https://github.com/thelmosym/symbot-telegram/releases/latest)
